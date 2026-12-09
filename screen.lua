@@ -217,6 +217,13 @@ function MasyuScreen:updateStatus(msg)
     self:refreshActionBar()
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; a hint or the solution shown keeps it out of the records.
+function MasyuScreen:solveRecord()
+    if self.board:isShowingSolution() or not self.board.won then return nil end
+    return { size = T("%1×%1", self.board.n) }
+end
+
 -- Showing the solution can be hidden again, so only solving it ends the round.
 function MasyuScreen:isRoundOver()
     return self.board.won
